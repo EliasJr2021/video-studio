@@ -1,0 +1,24 @@
+# Estúdio de Vídeos (canais dark): História em Dia e Pratikamente
+
+Gera vídeos verticais (65 a 88 s) e longos (8:30 a 10:00) a partir dos artigos dos dois sites, com narração, imagens e animações simples sincronizadas à fala. Plano completo: documento “Estúdio de Vídeos para Canais Dark — Plano Definitivo”.
+
+## Passo 1 — esqueleto e diagnóstico (este pacote)
+1. Crie o repositório **público** `video-studio` na sua conta do GitHub (sem README).
+2. Suba o conteúdo desta pasta:
+   ```bash
+   git init -b main && git add . && git commit -m "Passo 1: esqueleto" 
+   git remote add origin https://github.com/EliasJr2021/video-studio.git
+   git push -u origin main
+   ```
+3. *Settings › Actions › General › Workflow permissions*: **Read and write**.
+4. *Settings › Secrets and variables › Actions*: se quiser, já crie `ANTHROPIC_API_KEY` (pode ser a mesma dos carrosséis).
+5. *Actions › Diagnóstico (Doctor) › Run workflow* e abra o log da etapa **Diagnóstico**.
+
+Esperado agora: configuração ✅, sites ✅, Anthropic ✅ (se criada) e o resto ⏳ pendente. Nada pago é executado.
+
+## Estrutura
+- `studio.yaml`: limites e regras globais (duração, orçamento, conformidade).
+- `brands/*.yaml`: uma marca por arquivo (site, redes, voz, cadência, tema, séries).
+- `studio/`: código (`config.py`, `doctor.py`).
+- `assets/`: fontes (OFL), música CC0 e registro de licenças.
+- `tests/`: `pip install -r requirements-dev.txt && python -m pytest -q`.

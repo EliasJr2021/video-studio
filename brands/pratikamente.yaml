@@ -1,0 +1,29 @@
+id: pratikamente
+nome: Pratikamente
+site: https://pratikamente.com.br
+idioma: pt-BR
+redes:
+  instagram: "@pratikamente.ofc"
+  youtube: ""        # preencher no passo 2
+  tiktok: ""         # preencher no passo 2
+voz:
+  provedor: google
+  nome: ""           # escolhida no passo 3
+  velocidade: 1.0
+cadencia:
+  vertical_por_dia: 1
+  longos_por_semana: 2
+  horario_vertical: "19:00"
+  horario_longo: "18:00"
+  dias_longos: [wed, sun]
+  fuso: America/Recife
+tema:
+  cor_primaria: "#2EC4B6"
+  cor_fundo: "#0E1020"
+  cor_texto: "#F4F2FA"
+series:
+  - Explicado em 60 segundos
+  - Mito ou verdade?
+  - Mistérios sem resposta
+  - O que a ciência diz
+temas_sensiveis: [saude, medicamentos, nutricao, suicidio, tragedias, paranormal]

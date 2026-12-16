@@ -1,0 +1,29 @@
+id: historia
+nome: História em Dia
+site: https://historiaemdia.com.br
+idioma: pt-BR
+redes:
+  instagram: "@historia.em.diaa"
+  youtube: ""        # preencher no passo 2 (ex.: @historiaemdia)
+  tiktok: ""         # preencher no passo 2
+voz:
+  provedor: google
+  nome: ""           # escolhida no passo 3 (amostras em português)
+  velocidade: 1.0
+cadencia:
+  vertical_por_dia: 1
+  longos_por_semana: 2
+  horario_vertical: "12:00"
+  horario_longo: "18:00"
+  dias_longos: [tue, sat]
+  fuso: America/Recife
+tema:
+  cor_primaria: "#D9A441"
+  cor_fundo: "#0D1626"
+  cor_texto: "#F4EFE6"
+series:
+  - O dia que mudou tudo
+  - Esta semana na História
+  - Mito ou fato histórico?
+  - Personagem em 60 segundos
+temas_sensiveis: [guerras, genocidios, atentados, ditaduras, tragedias, suicidio]

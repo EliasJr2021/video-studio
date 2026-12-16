@@ -1,0 +1,26 @@
+# Configuração global do Estúdio de Vídeos (valores padrão do plano v1.0)
+modelo_claude: claude-sonnet-5-5       # pode ser trocado pela variável CLAUDE_MODEL
+
+limites:
+  vertical_min_s: 65.0                 # TikTok exige mais de 60 s; Reels fica seguro até 90 s
+  vertical_alvo_s: 75.0
+  vertical_max_s: 88.0
+  longo_min_s: 510.0                   # 8:30
+  longo_max_s: 600.0                   # 10:00
+  sobreposicao_max: 0.20               # antiplágio: máx. de sequências de 8 palavras iguais ao artigo
+  orcamento_mensal_usd: 110.0
+  orcamento_dia_usd: 4.0
+
+imagens:
+  provedores: [gemini, cloudflare]
+  modelo_gemini: gemini-nano-banana-2.1
+
+conformidade:
+  rotulos_ia_obrigatorios: true        # não pode ser desligado
+  feito_para_criancas: false           # conteúdo adulto-geral
+  musica_gerada_por_ia: false          # política do YouTube de dez/2026: só CC0 ou nenhuma
+  revisao_humana_sempre:               # temas que nunca saem sem aprovação
+    - saude
+    - tragedias
+    - suicidio
+    - politica_eleitoral

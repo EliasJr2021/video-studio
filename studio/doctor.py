@@ -17,6 +17,7 @@ from . import config
 OK, PENDENTE, FALHA = "OK", "PENDENTE", "FALHA"
 ICON = {OK: "✅", PENDENTE: "⏳", FALHA: "❌"}
 UA = {"User-Agent": "VideoStudioDoctor/1.0"}
+_VOZES: set[str] | None = None   # vozes pt-BR vistas pelo Google (preenchido por check_google_tts)
 
 
 @dataclass
@@ -117,11 +118,23 @@ def check_google_tts() -> Check:
         return Check("Google Text-to-Speech", FALHA, f"rede: {type(e).__name__}")
     if r.status_code != 200:
         return Check("Google Text-to-Speech", FALHA, f"HTTP {r.status_code}: ative a API Cloud Text-to-Speech no projeto")
+    global _VOZES
     vozes = [v["name"] for v in r.json().get("voices", [])]
+    _VOZES = set(vozes)
     chirp = [v for v in vozes if "Chirp3-HD" in v]
     if chirp:
         return Check("Google Text-to-Speech", OK, f"{len(vozes)} vozes pt-BR; {len(chirp)} Chirp 3 HD (ex.: {chirp[0]})")
     return Check("Google Text-to-Speech", OK, f"{len(vozes)} vozes pt-BR, mas nenhuma Chirp 3 HD listada")
+
+
+def check_voz_escolhida(brand) -> Check | None:
+    if not brand.voz.nome:
+        return None
+    if _VOZES is None:
+        return Check(f"{brand.id}: voz válida", PENDENTE, "não foi possível verificar (Google TTS não validado)")
+    if brand.voz.nome in _VOZES:
+        return Check(f"{brand.id}: voz válida", OK, f"{brand.voz.nome} existe no Google TTS")
+    return Check(f"{brand.id}: voz válida", FALHA, f"{brand.voz.nome} não existe (veja o resumo das amostras de voz)")
 
 
 def check_site(brand) -> Check:
@@ -143,8 +156,11 @@ def check_futuras() -> list[Check]:
 # ───────────────────────── execução ─────────────────────────
 
 def run() -> list[Check]:
+    global _VOZES
+    _VOZES = None
     checks, brands, studio = check_config()
     checks += [check_anthropic(), check_gemini(studio), check_cloudflare(), check_google_tts()]
+    checks += [c for c in (check_voz_escolhida(b) for b in brands.values()) if c]
     checks += [check_site(b) for b in brands.values()]
     checks += check_futuras()
     return checks

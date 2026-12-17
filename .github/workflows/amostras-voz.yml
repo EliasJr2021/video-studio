@@ -1,0 +1,32 @@
+name: Amostras de voz
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  amostras:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Gerar amostras
+        run: python -m studio.voz_amostras
+        env:
+          GOOGLE_TTS_CREDENTIALS_JSON: ${{ secrets.GOOGLE_TTS_CREDENTIALS_JSON }}
+      - name: Guardar as amostras (baixe em Artifacts, no fim da página da execução)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: amostras-voz
+          path: out/amostras_voz/
+          if-no-files-found: warn

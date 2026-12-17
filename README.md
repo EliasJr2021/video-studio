@@ -16,6 +16,12 @@ Gera vídeos verticais (65 a 88 s) e longos (8:30 a 10:00) a partir dos artigos 
 
 Esperado agora: configuração ✅, sites ✅, Anthropic ✅ (se criada) e o resto ⏳ pendente. Nada pago é executado.
 
+## Passo 3 — voz de cada marca
+1. *Actions › Amostras de voz › Run workflow*; no fim da página da execução, em **Artifacts**, baixe `amostras-voz`.
+2. Ouça os `.wav` (8 vozes por marca: 4 femininas e 4 masculinas) e anote a escolhida.
+3. Edite `voz.nome` em `brands/historia.yaml` e `brands/pratikamente.yaml` (ex.: `pt-BR-Chirp3-HD-Charon`).
+4. Rode o **Diagnóstico**: deve aparecer ✅ `voz válida` para cada marca.
+
 ## Estrutura
 - `studio.yaml`: limites e regras globais (duração, orçamento, conformidade).
 - `brands/*.yaml`: uma marca por arquivo (site, redes, voz, cadência, tema, séries).

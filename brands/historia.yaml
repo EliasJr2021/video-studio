@@ -8,7 +8,7 @@ redes:
   tiktok: ""         # preencher no passo 2
 voz:
   provedor: google
-  nome: ""           # escolhida no passo 3 (amostras em português)
+  nome: "pt-BR-Chirp3-HD-Charon"           # escolhida no passo 3 (amostras em português)
   velocidade: 1.0
 cadencia:
   vertical_por_dia: 1

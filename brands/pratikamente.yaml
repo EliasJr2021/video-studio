@@ -8,7 +8,7 @@ redes:
   tiktok: ""         # preencher no passo 2
 voz:
   provedor: google
-  nome: ""           # escolhida no passo 3
+  nome: "pt-BR-Chirp3-HD-Zephyr"           # escolhida no passo 3
   velocidade: 1.0
 cadencia:
   vertical_por_dia: 1

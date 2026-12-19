@@ -22,6 +22,11 @@ Esperado agora: configuração ✅, sites ✅, Anthropic ✅ (se criada) e o res
 3. Edite `voz.nome` em `brands/historia.yaml` e `brands/pratikamente.yaml` (ex.: `pt-BR-Chirp3-HD-Charon`).
 4. Rode o **Diagnóstico**: deve aparecer ✅ `voz válida` para cada marca.
 
+## Passo 4 — biblioteca de música e efeitos
+1. *Actions › Baixar ativos › Run workflow*. O robô baixa as músicas de `assets/music/manifest.yaml` (gravações da Musopen no Wikimedia Commons), **confere a licença de cada arquivo pela API** (só CC0 ou domínio público), converte para MP3, gera efeitos e camadas de ambiente por síntese (sem IA) e grava tudo no repositório, com `assets/library.json` e o registro em `assets/LICENSES.md`.
+2. Rode o **Diagnóstico**: deve aparecer ✅ `Biblioteca de ativos` com pelo menos 6 músicas.
+3. Nos vídeos, a descrição leva o crédito da música (cortesia pedida pela Musopen).
+
 ## Estrutura
 - `studio.yaml`: limites e regras globais (duração, orçamento, conformidade).
 - `brands/*.yaml`: uma marca por arquivo (site, redes, voz, cadência, tema, séries).

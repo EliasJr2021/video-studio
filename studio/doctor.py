@@ -147,6 +147,17 @@ def check_site(brand) -> Check:
     return Check(f"site {brand.id}", OK, f"API REST acessível; {r.headers.get('X-WP-Total', '?')} posts")
 
 
+def check_biblioteca() -> Check:
+    from .ativos import carregar_biblioteca
+    itens = carregar_biblioteca()
+    if not itens:
+        return Check("Biblioteca de ativos", PENDENTE, "vazia: rode Actions > Baixar ativos (passo 4)")
+    tipos = {t: sum(1 for e in itens.values() if e["tipo"] == t) for t in ("musica", "camada", "sfx")}
+    detalhe = f"{tipos['musica']} músicas livres, {tipos['camada']} camadas, {tipos['sfx']} efeitos"
+    return Check("Biblioteca de ativos", OK if tipos["musica"] >= 6 else PENDENTE,
+                 detalhe if tipos["musica"] >= 6 else detalhe + " (esperado: pelo menos 6 músicas)")
+
+
 def check_futuras() -> list[Check]:
     return [Check("YouTube (OAuth)", PENDENTE, "etapa futura (publicação)"),
             Check("TikTok (API)", PENDENTE, "etapa futura (publicação)"),
@@ -162,6 +173,7 @@ def run() -> list[Check]:
     checks += [check_anthropic(), check_gemini(studio), check_cloudflare(), check_google_tts()]
     checks += [c for c in (check_voz_escolhida(b) for b in brands.values()) if c]
     checks += [check_site(b) for b in brands.values()]
+    checks.append(check_biblioteca())
     checks += check_futuras()
     return checks
 

@@ -1,0 +1,53 @@
+# Músicas de domínio público / CC0 hospedadas no Wikimedia Commons (gravações da Musopen).
+# O robô confere a licença de cada arquivo pela API do Commons antes de baixar; arquivo sem licença livre é recusado.
+# Para acrescentar uma faixa: copie um bloco, use o nome exato do arquivo do Commons (sem "File:") e rode "Baixar ativos".
+# humor: calmo | misterio | dramatico | epico
+faixas:
+  - id: beethoven_luar
+    titulo: "Ludwig van Beethoven - sonata no. 14 in c sharp minor 'moonlight', op. 27 no. 2 - i. adagio sostenuto.ogg"
+    obra: Beethoven, Sonata nº 14 (Ao luar), 1º movimento
+    humor: [misterio, calmo]
+  - id: chopin_noturno_9_2
+    titulo: "Frederic Chopin - Nocturne Eb major Opus 9, number 2.ogg"
+    obra: Chopin, Noturno op. 9 nº 2
+    humor: [calmo]
+  - id: pachelbel_canon
+    titulo: "Pachelbel's Canon.ogg"
+    obra: Pachelbel, Cânon em Ré
+    humor: [calmo]
+  - id: beethoven_quarteto6_adagio
+    titulo: "Beethoven_StringQuartetNo.6inBFlatMajorOp.18_LudwigVanBeethoven-StringQuartetNo.6InBFlatMajorOp.18No.6-02-AdagioMaNonTroppo.ogg"
+    obra: Beethoven, Quarteto de cordas nº 6, Adagio
+    humor: [calmo, misterio]
+  - id: tchaikovsky_patetica_iv
+    titulo: "Tchaikovsky, Symphony No. 6 in B minor, Op. 74, 'Pathetique' - IV. Finale Adagio lamentoso.ogg"
+    obra: Tchaikovsky, Sinfonia nº 6 (Patética), Finale
+    humor: [dramatico]
+  - id: beethoven_sinfonia4_i
+    titulo: "Ludwig van Beethoven - symphony no. 4 in b flat major, op. 60 - i. adagio - allegro vivace.ogg"
+    obra: Beethoven, Sinfonia nº 4, 1º movimento
+    humor: [epico]
+  - id: beethoven_concerto1_i
+    titulo: "Ludwig van Beethoven - piano concerto no. 1 in c major, op. 15 - i. allegro con brio.ogg"
+    obra: Beethoven, Concerto para piano nº 1, 1º movimento
+    humor: [epico]
+  - id: dvorak_sinfonia9_i
+    titulo: "Antonin Dvorak - symphony no. 9 in e minor 'from the new world', op. 95 - i. adagio - allegro molto.ogg"
+    obra: Dvořák, Sinfonia nº 9 (Do Novo Mundo), 1º movimento
+    humor: [epico, dramatico]
+  - id: rachmaninoff_concerto2_i
+    titulo: "Sergei Rachmaninoff - piano concerto no. 2 in c minor, op. 18 - i. moderato.ogg"
+    obra: Rachmaninoff, Concerto para piano nº 2, 1º movimento
+    humor: [dramatico]
+  - id: rachmaninoff_concerto2_ii
+    titulo: "Sergei Rachmaninoff - piano concerto no. 2 in c minor, op. 18 - ii. adagio sostenuto.ogg"
+    obra: Rachmaninoff, Concerto para piano nº 2, Adagio sostenuto
+    humor: [calmo, misterio]
+  - id: beethoven_sonata31_iii
+    titulo: "Ludwig van Beethoven - sonata no. 31 in a flat major, op. 110 - iii. adagio, ma non troppo.ogg"
+    obra: Beethoven, Sonata nº 31, Adagio ma non troppo
+    humor: [misterio, calmo]
+  - id: glazunov_canto_menestrel
+    titulo: "Alexander Glazunov - chant du menestrel, op. 71.ogg"
+    obra: Glazunov, Canto do menestrel
+    humor: [calmo]

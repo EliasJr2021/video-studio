@@ -1,0 +1,155 @@
+{
+  "versao": 1,
+  "itens": [
+    {
+      "id": "impacto_grave",
+      "tipo": "sfx",
+      "arquivo": "assets/sfx/impacto_grave.wav",
+      "humor": [
+        "revelacao"
+      ],
+      "duracao_s": 1.2,
+      "licenca": "Original (gerado por código, sem IA)",
+      "fonte": "studio/sintese.py",
+      "autor": "Estúdio de Vídeos",
+      "credito": "Efeito impacto_grave",
+      "sha256": "df1453a7ee86d341d0c4a6f4c75f39f6ce5847fc869ee8a596e00a5d1d2594ce",
+      "origem": "sintese"
+    },
+    {
+      "id": "impacto_suave",
+      "tipo": "sfx",
+      "arquivo": "assets/sfx/impacto_suave.wav",
+      "humor": [
+        "revelacao"
+      ],
+      "duracao_s": 0.8,
+      "licenca": "Original (gerado por código, sem IA)",
+      "fonte": "studio/sintese.py",
+      "autor": "Estúdio de Vídeos",
+      "credito": "Efeito impacto_suave",
+      "sha256": "ba7947ef91fc895110090c630899a14f22482245fd369620cc697a4a7d33e0eb",
+      "origem": "sintese"
+    },
+    {
+      "id": "pop",
+      "tipo": "sfx",
+      "arquivo": "assets/sfx/pop.wav",
+      "humor": [
+        "detalhe"
+      ],
+      "duracao_s": 0.15,
+      "licenca": "Original (gerado por código, sem IA)",
+      "fonte": "studio/sintese.py",
+      "autor": "Estúdio de Vídeos",
+      "credito": "Efeito pop",
+      "sha256": "d768accb5cc2de9d2097e5b653af7f971359eec3ec2b16f676765d8e4ba24b5c",
+      "origem": "sintese"
+    },
+    {
+      "id": "riser_curto",
+      "tipo": "sfx",
+      "arquivo": "assets/sfx/riser_curto.wav",
+      "humor": [
+        "tensao"
+      ],
+      "duracao_s": 2.0,
+      "licenca": "Original (gerado por código, sem IA)",
+      "fonte": "studio/sintese.py",
+      "autor": "Estúdio de Vídeos",
+      "credito": "Efeito riser_curto",
+      "sha256": "ec2e0006c0ac0a716ccbe53192c77f2b14deda3435fda70aa1e5d496e8d36490",
+      "origem": "sintese"
+    },
+    {
+      "id": "riser_longo",
+      "tipo": "sfx",
+      "arquivo": "assets/sfx/riser_longo.wav",
+      "humor": [
+        "tensao"
+      ],
+      "duracao_s": 4.0,
+      "licenca": "Original (gerado por código, sem IA)",
+      "fonte": "studio/sintese.py",
+      "autor": "Estúdio de Vídeos",
+      "credito": "Efeito riser_longo",
+      "sha256": "58ba3011f194105d777c7afd9a9e8a7f59dced06406e3d2482d5c11817076797",
+      "origem": "sintese"
+    },
+    {
+      "id": "sino",
+      "tipo": "sfx",
+      "arquivo": "assets/sfx/sino.wav",
+      "humor": [
+        "destaque"
+      ],
+      "duracao_s": 1.6,
+      "licenca": "Original (gerado por código, sem IA)",
+      "fonte": "studio/sintese.py",
+      "autor": "Estúdio de Vídeos",
+      "credito": "Efeito sino",
+      "sha256": "9b601cb4e83ccafbfc3815e1e0c3eb805002b2edea87b30d279dbb5af17c45d4",
+      "origem": "sintese"
+    },
+    {
+      "id": "swell",
+      "tipo": "sfx",
+      "arquivo": "assets/sfx/swell.wav",
+      "humor": [
+        "tensao"
+      ],
+      "duracao_s": 3.0,
+      "licenca": "Original (gerado por código, sem IA)",
+      "fonte": "studio/sintese.py",
+      "autor": "Estúdio de Vídeos",
+      "credito": "Efeito swell",
+      "sha256": "c8912d9baafa2f23f94e7810e05d84ba3475040e02e32e0f2fdf13845e24a733",
+      "origem": "sintese"
+    },
+    {
+      "id": "tick",
+      "tipo": "sfx",
+      "arquivo": "assets/sfx/tick.wav",
+      "humor": [
+        "detalhe"
+      ],
+      "duracao_s": 0.06,
+      "licenca": "Original (gerado por código, sem IA)",
+      "fonte": "studio/sintese.py",
+      "autor": "Estúdio de Vídeos",
+      "credito": "Efeito tick",
+      "sha256": "3c39ba424edefbe5d47664c432f54fc4c4cc283c1987a9cd1e8c9db6933ef67c",
+      "origem": "sintese"
+    },
+    {
+      "id": "whoosh_rapido",
+      "tipo": "sfx",
+      "arquivo": "assets/sfx/whoosh_rapido.wav",
+      "humor": [
+        "transicao"
+      ],
+      "duracao_s": 0.45,
+      "licenca": "Original (gerado por código, sem IA)",
+      "fonte": "studio/sintese.py",
+      "autor": "Estúdio de Vídeos",
+      "credito": "Efeito whoosh_rapido",
+      "sha256": "7aac80032fd8ac27bd7583d4b4e1bf3715c6da8f25e89bdfa1d290aa7f3f72c7",
+      "origem": "sintese"
+    },
+    {
+      "id": "whoosh_suave",
+      "tipo": "sfx",
+      "arquivo": "assets/sfx/whoosh_suave.wav",
+      "humor": [
+        "transicao"
+      ],
+      "duracao_s": 0.9,
+      "licenca": "Original (gerado por código, sem IA)",
+      "fonte": "studio/sintese.py",
+      "autor": "Estúdio de Vídeos",
+      "credito": "Efeito whoosh_suave",
+      "sha256": "aeacadea95d8faa54a1039ad7869d52e6c2d2c3279d007a9795a72d723e5d181",
+      "origem": "sintese"
+    }
+  ]
+}

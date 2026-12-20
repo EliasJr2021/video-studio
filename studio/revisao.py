@@ -30,9 +30,18 @@ class Revisao(BaseModel):
 def revisar(roteiro: Roteiro, artigo: dict, studio: config.Studio) -> Revisao:
     texto = ((PROMPTS / "revisao_roteiro.md").read_text(encoding="utf-8")
              + f"\n\n<artigo titulo=\"{artigo['titulo']}\">\n{artigo['texto']}\n</artigo>\n\n<roteiro>\n{roteiro.model_dump_json(indent=1)}\n</roteiro>")
-    dados = llm.call_tool("Você é um revisor editorial rigoroso. Responda só pela ferramenta.", texto, "registrar_revisao",
-                          "Registra o resultado da revisão.", SCHEMA, modelo=studio.modelo_claude, max_tokens=2500)
-    rev = Revisao.model_validate(dados)
+    rev, erro = None, ""
+    for _ in range(3):  # o modelo às vezes devolve a ferramenta vazia ou incompleta
+        dados = llm.call_tool("Você é um revisor editorial rigoroso. Responda só pela ferramenta.",
+                              texto + erro, "registrar_revisao", "Registra o resultado da revisão. Preencha `veredito` (ok, ajustar ou reter) e todos os campos.",
+                              SCHEMA, modelo=studio.modelo_claude, max_tokens=6000)
+        try:
+            rev = Revisao.model_validate(dados)
+            break
+        except Exception as e:  # noqa: BLE001
+            erro = f"\n\nA resposta anterior foi inválida ({str(e)[:150]}). Preencha TODOS os campos obrigatórios, principalmente `veredito`."
+    if rev is None:
+        raise RuntimeError("a revisão não devolveu um resultado válido após 3 tentativas")
     # Temas que exigem revisão humana sempre, mesmo se o revisor disse "ok".
     if rev.veredito == "ok" and (rev.tema_sensivel or roteiro.sensibilidade == "alta"):
         rev.motivos.append("tema sensível: revisão humana obrigatória")

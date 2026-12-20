@@ -14,13 +14,14 @@ def modelo(**kw):
 
 
 def test_targets_follow_voice_speed():
+    BRAND.voz.palavras_por_s = 2.5
     m = rot.metas(BRAND, STUDIO)
     assert m["palavras_alvo"] == 172 and (m["palavras_min"], m["palavras_max"]) == (155, 189)
     BRAND.voz.palavras_por_s = 2.2
     try:
         assert rot.metas(BRAND, STUDIO)["palavras_alvo"] == 152
     finally:
-        BRAND.voz.palavras_por_s = 2.5
+        BRAND.voz.palavras_por_s = 2.4
 
 
 def test_valid_script_has_no_problems():

@@ -11,8 +11,8 @@ redes:
 voz:
   provedor: google
   nome: "pt-BR-Chirp3-HD-Charon"
-  velocidade: 1.0
-  palavras_por_s: 2.5   # será calibrado no passo 6
+  velocidade: 1.1
+  palavras_por_s: 2.4   # calibrado no passo 6 (medido 2.22 a 1.0x)
 cadencia:
   vertical_por_dia: 1
   longos_por_semana: 2

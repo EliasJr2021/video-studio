@@ -99,13 +99,21 @@ def alinhar(palavras: list[str], ouvidas: list[tuple[str, float, float]], t0: fl
     return res, casadas / max(1, len(palavras))
 
 
+_MODELO = None
+
+
 def transcrever_whisper(wav: Path) -> list[tuple[str, float, float]]:
-    from faster_whisper import WhisperModel
     global _MODELO
-    if "_MODELO" not in globals():
-        _MODELO = WhisperModel("small", device="cpu", compute_type="int8")
+    if _MODELO is None:
+        from faster_whisper import WhisperModel
+        try:
+            _MODELO = WhisperModel("small", device="cpu", compute_type="int8")
+        except Exception:  # noqa: BLE001
+            import traceback
+            print("⚠️ Falha ao carregar o Whisper:\n" + "".join(traceback.format_exc().splitlines(True)[-8:]), flush=True)
+            raise
     segs, _ = _MODELO.transcribe(str(wav), language="pt", word_timestamps=True, vad_filter=False)
-    return [(w.word.strip(), w.start, w.end) for s in segs for w in (s.words or [])]
+    return [(w.word.strip(), float(w.start or 0.0), float(w.end or 0.0)) for s in segs for w in (s.words or [])]
 
 
 def sintetizar_blocos(blocos: list[dict], voz: str, velocidade: float, tok: str) -> list[tuple[np.ndarray, int]]:
@@ -126,7 +134,7 @@ def montar(blocos: list[dict], audios: list[tuple[np.ndarray, int]], pasta: Path
             tmp.unlink(missing_ok=True)
             pal, frac = alinhar(palavras, ouvidas, 0.0, dur)
         except Exception as e:  # noqa: BLE001
-            print(f"⚠️ Whisper indisponível no bloco {i + 1} ({type(e).__name__}); usando tempo proporcional.", flush=True)
+            print(f"⚠️ Whisper indisponível no bloco {i + 1} ({type(e).__name__}: {str(e)[:120]}); usando tempo proporcional.", flush=True)
             pal, frac, metodo = distribuir(palavras, 0.0, dur), 0.0, "proporcional"
         qual.append(frac)
         pal = [{"w": p["w"], "t0": round(p["t0"] + t, 3), "t1": round(p["t1"] + t, 3)} for p in pal]
@@ -152,9 +160,10 @@ def calibrar(info: dict, brand: config.Brand, studio: config.Studio) -> dict:
     ok = lim.vertical_min_s <= total <= lim.vertical_max_s
     # velocidade que levaria o total ao alvo (a fala escala com 1/velocidade; pausas e sobra ficam fixas)
     fala_alvo = max(1.0, alvo - SOBRA_S - (info["duracao"] - info["fala_s"]))
-    sugestao = round(min(1.2, max(0.8, brand.voz.velocidade * info["fala_s"] / fala_alvo)), 2)
+    sugestao = round(min(1.15, max(0.85, brand.voz.velocidade * info["fala_s"] / fala_alvo)), 2)
     return {"total_com_abertura_s": round(total, 1), "dentro_da_janela": ok, "janela": [lim.vertical_min_s, lim.vertical_max_s],
-            "palavras_por_s_medido": medido, "velocidade_atual": brand.voz.velocidade, "velocidade_sugerida": sugestao}
+            "palavras_por_s_medido": medido, "velocidade_atual": brand.voz.velocidade, "velocidade_sugerida": sugestao,
+            "palavras_por_s_sugerido": round(medido * sugestao / brand.voz.velocidade, 2)}
 
 
 def mp3(wav: Path, destino: Path) -> None:
@@ -195,7 +204,7 @@ def executar(marca: str, slug: str, aprovado: bool = False, root: Path = config.
            f"Duração da fala + pausas: **{info['duracao']:.1f} s** · com abertura/encerramento: **{cal['total_com_abertura_s']} s** "
            f"(janela {cal['janela'][0]:.0f}–{cal['janela'][1]:.0f} s: {'✅ dentro' if cal['dentro_da_janela'] else '❌ fora'})",
            f"Palavras por segundo medidas: **{cal['palavras_por_s_medido']}** (config atual: {brand.voz.palavras_por_s})",
-           f"Velocidade da voz: {cal['velocidade_atual']} (sugerida para chegar perto de {studio.limites.vertical_alvo_s:.0f} s: {cal['velocidade_sugerida']})",
+           f"Velocidade da voz: {cal['velocidade_atual']} (sugerida para chegar perto de {studio.limites.vertical_alvo_s:.0f} s: {cal['velocidade_sugerida']}; então `palavras_por_s` ≈ {cal['palavras_por_s_sugerido']})",
            f"Tempos por palavra: {info['metodo_tempos']} · alinhamento {info['qualidade_alinhamento']:.0%}", ""]
     (pasta / "relatorio.md").write_text("\n".join(rel), encoding="utf-8")
     print("\n".join(rel))

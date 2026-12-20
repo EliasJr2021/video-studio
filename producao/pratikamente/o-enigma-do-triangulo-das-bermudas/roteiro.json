@@ -1,0 +1,208 @@
+{
+ "marca": "pratikamente",
+ "artigo": {
+  "titulo": "O Enigma do Triângulo das Bermudas: De Lenda a Explicação Científica",
+  "link": "https://pratikamente.com.br/o-enigma-do-triangulo-das-bermudas/",
+  "slug": "o-enigma-do-triangulo-das-bermudas"
+ },
+ "formula": {
+  "arquetipo": "lista",
+  "gancho": "pergunta",
+  "ritmo": "medio",
+  "tema_visual": "blueprint"
+ },
+ "revisao": {
+  "veredito": "reter",
+  "motivos": [
+   "ainda havia pendências após as refações"
+  ],
+  "problemas_fidelidade": [],
+  "correcoes": [],
+  "tema_sensivel": false
+ },
+ "pendencias": [],
+ "exige_humano": true,
+ "roteiro": {
+  "serie": "Mito ou verdade?",
+  "blocos": [
+   {
+    "funcao": "gancho",
+    "narracao": "O Triângulo das Bermudas realmente engole navios e aviões?",
+    "visual": {
+     "tipo": "titulo",
+     "descricao_en": "A dark stormy Atlantic ocean at dusk with a faint triangle outline glowing over the water.",
+     "texto_tela": "Mito ou verdade?",
+     "ancora": "engole"
+    }
+   },
+   {
+    "funcao": "promessa",
+    "narracao": "Veja três explicações científicas e um dado que desmonta a lenda.",
+    "visual": {
+     "tipo": "lista",
+     "descricao_en": "Three empty numbered cards appear one after another over a calm ocean background.",
+     "texto_tela": "3 explicações + 1 dado",
+     "ancora": "três"
+    }
+   },
+   {
+    "funcao": "corpo",
+    "narracao": "É uma região imaginária entre Miami, as ilhas Bermudas e Porto Rico.",
+    "visual": {
+     "tipo": "mapa",
+     "descricao_en": "A map of the western Atlantic with a dotted triangle connecting Florida, a small island and a Caribbean island.",
+     "texto_tela": "Miami · Bermudas · Porto Rico",
+     "ancora": "imaginária"
+    }
+   },
+   {
+    "funcao": "corpo",
+    "narracao": "Por ali passam, todos os dias, navios de carga, cruzeiros e aeronaves.",
+    "visual": {
+     "tipo": "imagem",
+     "descricao_en": "A busy sea lane seen from above with cargo ships and a cruise ship while an airplane crosses the sky.",
+     "texto_tela": "Rota movimentada",
+     "ancora": "passam"
+    }
+   },
+   {
+    "funcao": "corpo",
+    "narracao": "O Voo 19, em 1945, deixou 27 desaparecidos. O Cyclops, em 1918, levava 306 pessoas.",
+    "visual": {
+     "tipo": "linha_do_tempo",
+     "descricao_en": "A simple timeline with two markers, 1918 and 1945, over a muted vintage navy-blue sea chart.",
+     "texto_tela": "1918 · 1945",
+     "ancora": "Voo"
+    }
+   },
+   {
+    "funcao": "corpo",
+    "narracao": "Explicação 1, o mar: uma hipótese diz que bolsões de metano afundariam navios.",
+    "visual": {
+     "tipo": "imagem",
+     "descricao_en": "Underwater view of bubbles rising from the seabed toward a small ship silhouette on the surface.",
+     "texto_tela": "1. Gás metano (hipótese)",
+     "ancora": "metano"
+    }
+   },
+   {
+    "funcao": "corpo",
+    "narracao": "Também existem as ondas monstro, repentinas, que podem chegar a dezenas de metros.",
+    "visual": {
+     "tipo": "imagem",
+     "descricao_en": "A gigantic towering ocean wave rising above a tiny ship in rough seas.",
+     "texto_tela": "Ondas monstro",
+     "ancora": "ondas"
+    }
+   },
+   {
+    "funcao": "corpo",
+    "narracao": "Explicação 2, o clima: furacões e tempestades são comuns ali, sobretudo no verão e outono.",
+    "visual": {
+     "tipo": "imagem",
+     "descricao_en": "A hurricane spiral seen from above over the ocean with dark storm clouds.",
+     "texto_tela": "2. Furacões e tempestades",
+     "ancora": "furacões"
+    }
+   },
+   {
+    "funcao": "corpo",
+    "narracao": "Bússolas antigas também podem falhar ali e confundir pilotos e capitães.",
+    "visual": {
+     "tipo": "imagem",
+     "descricao_en": "An old brass compass with its needle wavering, resting on a navigation chart.",
+     "texto_tela": "Bússolas antigas",
+     "ancora": "Bússolas"
+    }
+   },
+   {
+    "funcao": "corpo",
+    "narracao": "Explicação 3, a causa mais provável da maioria dos desastres: erro humano.",
+    "visual": {
+     "tipo": "titulo",
+     "descricao_en": "A pilot's hands on an aircraft control yoke in a dim cockpit, symbolic and calm.",
+     "texto_tela": "3. Erro humano",
+     "ancora": "provável"
+    }
+   },
+   {
+    "funcao": "virada",
+    "narracao": "Em muitos casos famosos, investigações apontam falha mecânica, de comunicação ou de navegação.",
+    "visual": {
+     "tipo": "lista",
+     "descricao_en": "Three icons in a row: a gear, a radio and a map pin, on a plain dark background.",
+     "texto_tela": "Mecânica · Comunicação · Navegação",
+     "ancora": "investigações"
+    }
+   },
+   {
+    "funcao": "virada",
+    "narracao": "Guarda Costeira dos EUA e Lloyd's afirmam: o número de incidentes não é estatisticamente maior.",
+    "visual": {
+     "tipo": "comparacao",
+     "descricao_en": "Two identical balanced scales side by side, one labeled as the triangle region and one as another busy sea region.",
+     "texto_tela": "Triângulo = outras regiões",
+     "ancora": "estatisticamente"
+    }
+   },
+   {
+    "funcao": "virada",
+    "narracao": "Em comparação a qualquer região de tráfego similar. Muitos casos ocorreram fora do Triângulo.",
+    "visual": {
+     "tipo": "mapa",
+     "descricao_en": "A map of the Atlantic where several pins fall outside a dotted triangle outline.",
+     "texto_tela": "Muitos casos: fora do Triângulo",
+     "ancora": "fora"
+    }
+   },
+   {
+    "funcao": "fecho",
+    "narracao": "A ciência diz que não. Então, por que a lenda continua tão viva?",
+    "visual": {
+     "tipo": "imagem",
+     "descricao_en": "A misty ocean horizon at night with a faint glowing triangle fading into the clouds.",
+     "texto_tela": "Por que a lenda vive?",
+     "ancora": "lenda"
+    }
+   }
+  ],
+  "valor_original": [
+   {
+    "tipo": "lista",
+    "descricao": "As explicações científicas organizadas em três itens numerados, seguindo a ordem do artigo (mar, clima, erro humano)."
+   },
+   {
+    "tipo": "comparacao",
+    "descricao": "Contraste entre a fama da região e o dado estatístico de que o número de incidentes não é maior que em regiões de tráfego similar."
+   },
+   {
+    "tipo": "linha_do_tempo",
+    "descricao": "Os dois casos citados (1918 e 1945) posicionados numa linha do tempo."
+   },
+   {
+    "tipo": "pergunta",
+    "descricao": "Fecho que responde a pergunta do gancho e abre a questão que o artigo deixa em aberto: por que a lenda persiste."
+   }
+  ],
+  "sensibilidade": "media",
+  "risco": {
+   "nivel": "medio",
+   "motivos": [
+    "Trata de desaparecimentos reais e trágicos, com linguagem sóbria e sem detalhes gráficos.",
+    "Aborda lendas e mistérios apenas como lenda, contrapostos às explicações científicas do artigo.",
+    "A hipótese do metano é apresentada como hipótese, não como fato."
+   ]
+  },
+  "legenda": "O Triângulo das Bermudas engole navios e aviões? Veja 3 explicações científicas e o dado que desmonta a lenda.",
+  "hashtags": [
+   "#TriânguloDasBermudas",
+   "#MitoOuVerdade",
+   "#Ciência",
+   "#Curiosidades",
+   "#Mistérios",
+   "#Oceano",
+   "#Pratikamente"
+  ],
+  "citacoes": []
+ }
+}

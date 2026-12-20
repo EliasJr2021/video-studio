@@ -60,6 +60,21 @@ jobs:
           name: roteiro-${{ inputs.marca }}
           path: out/roteiros/
           if-no-files-found: warn
+      - name: Salvar o roteiro no repositório (producao/)
+        if: always()
+        run: |
+          if [ ! -d out/roteiros ]; then exit 0; fi
+          mkdir -p producao
+          cp -r out/roteiros/. producao/
+          git config user.name "video-studio-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add producao
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "producao: roteiro $MARCA"
+          git pull --rebase --autostash
+          git push
+        env:
+          MARCA: ${{ inputs.marca }}
       - name: Gravar o estado
         if: inputs.registrar == true && steps.gerar.outcome == 'success'
         run: |

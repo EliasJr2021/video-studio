@@ -1,0 +1,53 @@
+name: Gerar narração
+
+on:
+  workflow_dispatch:
+    inputs:
+      marca:
+        description: "Marca"
+        type: choice
+        options: [pratikamente, historia]
+        default: pratikamente
+      slug:
+        description: "Slug do artigo (pasta em producao/<marca>/)"
+        required: true
+      aprovado:
+        description: "Aprovo o roteiro (obrigatório se ele exige decisão humana)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  narracao:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Instalar ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: pip install -r requirements.txt -r requirements-audio.txt
+      - name: Gerar narração
+        run: |
+          ARGS="--marca $MARCA --slug $SLUG"
+          if [ "$APROVADO" = "true" ]; then ARGS="$ARGS --aprovado"; fi
+          python -m studio.narracao $ARGS
+        env:
+          MARCA: ${{ inputs.marca }}
+          SLUG: ${{ inputs.slug }}
+          APROVADO: ${{ inputs.aprovado }}
+          GOOGLE_TTS_CREDENTIALS_JSON: ${{ secrets.GOOGLE_TTS_CREDENTIALS_JSON }}
+      - name: Guardar (baixe em Artifacts)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: narracao-${{ inputs.marca }}
+          path: out/narracao/
+          if-no-files-found: warn

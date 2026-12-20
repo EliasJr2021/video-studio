@@ -33,6 +33,11 @@ Esperado agora: configuração ✅, sites ✅, Anthropic ✅ (se criada) e o res
 3. O motor lê o artigo pela API do site, varia a fórmula em relação aos vídeos anteriores, escreve com o Claude no tamanho certo, recusa roteiros que copiam o artigo (>20% em sequências de 8 palavras) ou se parecem com os anteriores, faz revisão independente e marca temas sensíveis como **exige decisão humana**.
 4. Código de saída 3 (aviso amarelo) = roteiro salvo, mas precisa da sua decisão.
 
+## Passo 6 — narração e tempos
+1. *Gerar roteiro* agora salva o resultado em `producao/<marca>/<slug>/` (o slug aparece no log: "Artigo: …").
+2. *Actions › Gerar narração*: marca + slug (+ "aprovado" se o roteiro exigir decisão humana).
+3. Artefato `narracao-<marca>`: `narracao.mp3/.wav`, `tempos.json` (início/fim de cada bloco e palavra) e `relatorio.md` (duração, palavras/s medidas, velocidade sugerida).
+
 ## Estrutura
 - `studio.yaml`: limites e regras globais (duração, orçamento, conformidade).
 - `brands/*.yaml`: uma marca por arquivo (site, redes, voz, cadência, tema, séries).

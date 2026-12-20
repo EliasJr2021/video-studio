@@ -10,7 +10,7 @@ redes:
   tiktok: ""         # preencher no passo 2
 voz:
   provedor: google
-  nome: ""           # escolhida no passo 3 (amostras em português)
+  nome: "pt-BR-Chirp3-HD-Charon"
   velocidade: 1.0
   palavras_por_s: 2.5   # será calibrado no passo 6
 cadencia:

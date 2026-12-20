@@ -1,5 +1,6 @@
 """Leitura dos artigos dos sites (WordPress): fila do mais antigo para o mais novo e texto limpo via API REST."""
 import html
+import socket
 import re
 import unicodedata
 
@@ -12,8 +13,23 @@ from urllib3.util.retry import Retry
 from .config import Brand
 
 
+def diagnostico_rede(host: str) -> str:
+    try:
+        ips = sorted({i[4][0] for i in socket.getaddrinfo(host, 443)})
+    except OSError as e:
+        return f"DNS de {host} falhou: {e}"
+    return f"{host} resolve para: {', '.join(ips)}"
+
+
+def forcar_ipv4() -> None:
+    """Os runners do GitHub não têm rota IPv6; se o site publica AAAA, a conexão falha com 'Network is unreachable'."""
+    import urllib3.util.connection as c
+    c.allowed_gai_family = lambda: socket.AF_INET
+
+
 def nova_sessao() -> requests.Session:
     """Sessão com novas tentativas (rede instável do runner) e User-Agent identificado."""
+    forcar_ipv4()
     s = requests.Session()
     r = Retry(total=6, connect=6, read=3, backoff_factor=3, status_forcelist=(429, 500, 502, 503, 504), allowed_methods=None)
     s.mount("https://", HTTPAdapter(max_retries=r))
@@ -57,8 +73,12 @@ def listar(brand: Brand, sessao=None) -> list[dict]:
     s.headers.update(UA)
     posts, pagina = [], 1
     while True:
-        r = s.get(f"{brand.site}/wp-json/wp/v2/posts", timeout=40, params={
-            "per_page": 100, "page": pagina, "orderby": "date", "order": "asc", "_fields": "id,date_gmt,slug,link,title"})
+        try:
+            r = s.get(f"{brand.site}/wp-json/wp/v2/posts", timeout=40, params={
+                "per_page": 100, "page": pagina, "orderby": "date", "order": "asc", "_fields": "id,date_gmt,slug,link,title"})
+        except requests.ConnectionError:
+            print("❌ sem conexão com o site. " + diagnostico_rede(brand.site.split("//")[-1].split("/")[0]), flush=True)
+            raise
         if r.status_code == 400:
             break
         r.raise_for_status()

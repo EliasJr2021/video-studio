@@ -33,6 +33,14 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: pip install -r requirements.txt
+      - name: Diagnóstico de rede
+        continue-on-error: true
+        run: |
+          for h in pratikamente.com.br historiaemdia.com.br; do
+            echo "== $h"; getent ahosts $h | head -4
+            curl -4 -sS -o /dev/null -m 20 -w "IPv4 HTTP %{http_code}\n" https://$h/wp-json/ || true
+            curl -6 -sS -o /dev/null -m 20 -w "IPv6 HTTP %{http_code}\n" https://$h/wp-json/ || true
+          done
       - name: Gerar roteiro
         id: gerar
         run: |

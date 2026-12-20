@@ -1,4 +1,5 @@
 """Roteiro do vídeo vertical: modelos, validação (tamanho, antiplágio, variedade, frases proibidas) e geração com o Claude."""
+import json
 import re
 from pathlib import Path
 from typing import Literal
@@ -132,11 +133,14 @@ def validar(r: Roteiro, brand: config.Brand, studio: config.Studio, artigo: str,
     return problemas
 
 
-def _prompts(brand, studio, formula, artigo, feedback):
+def _prompts(brand, studio, formula, artigo, feedback, anterior=None):
     m = metas(brand, studio)
     comuns = dict(nome=brand.nome, site=brand.site, tom=brand.tom or "claro e fiel ao artigo", alvo=int(m["alvo"]))
     sistema = preencher((PROMPTS / "roteiro_sistema.md").read_text(encoding="utf-8"), **comuns)
     fb = ("\n\nCORREÇÕES OBRIGATÓRIAS da tentativa anterior:\n" + "\n".join(f"- {f}" for f in feedback)) if feedback else ""
+    if feedback and anterior is not None:
+        fb += ("\n\nROTEIRO ANTERIOR (reaproveite-o: altere SOMENTE o necessário para cumprir as correções e mantenha o restante igual):\n"
+               + json.dumps(anterior.model_dump(), ensure_ascii=False))
     tarefa = preencher((PROMPTS / "roteiro_vertical.md").read_text(encoding="utf-8"),
                        arquetipo=formula["arquetipo"], arquetipo_desc=variedade.ARQUETIPOS[formula["arquetipo"]],
                        gancho=formula["gancho"], gancho_desc=variedade.GANCHOS[formula["gancho"]],
@@ -148,11 +152,11 @@ def _prompts(brand, studio, formula, artigo, feedback):
 
 
 def gerar(brand, studio, artigo: dict, formula: dict, historico: list[dict], feedback: list[str] | None = None,
-          tentativas: int = 3) -> tuple[Roteiro, list[str]]:
+          tentativas: int = 3, anterior=None) -> tuple[Roteiro, list[str]]:
     """Gera o roteiro e repete (com as correções) até passar na validação. Devolve (roteiro, problemas restantes)."""
-    feedback, ultimo = list(feedback or []), None
+    feedback, ultimo = list(feedback or []), anterior
     for _ in range(tentativas):
-        sistema, usuario = _prompts(brand, studio, formula, artigo, feedback)
+        sistema, usuario = _prompts(brand, studio, formula, artigo, feedback, ultimo)
         dados = llm.call_tool(sistema, usuario, "registrar_roteiro", "Registra o roteiro do vídeo vertical.", SCHEMA,
                               modelo=studio.modelo_claude)
         try:

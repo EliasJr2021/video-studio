@@ -57,12 +57,12 @@ def executar(marca: str, slug: str | None = None, registrar: bool = False, root:
     m = rot.metas(brand, studio)
     r, problemas = rot.gerar(brand, studio, artigo, formula, est["historico"])
     rev = revisao.revisar(r, artigo, studio)
-    for tentativa in range(2):
+    for tentativa in range(3):
         if rev.veredito == "ok":
             break
-        print(f"Revisão: {rev.veredito}; refazendo ({tentativa + 1}/2).", flush=True)
+        print(f"Revisão: {rev.veredito}; refazendo ({tentativa + 1}/3).", flush=True)
         fb = rev.correcoes + rev.problemas_fidelidade + rev.motivos
-        r, problemas = rot.gerar(brand, studio, artigo, formula, est["historico"], feedback=fb)
+        r, problemas = rot.gerar(brand, studio, artigo, formula, est["historico"], feedback=fb, anterior=r)
         rev = revisao.revisar(r, artigo, studio)
     if rev.veredito != "ok":
         rev.veredito = "reter"

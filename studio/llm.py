@@ -14,7 +14,7 @@ def client() -> anthropic.Anthropic:
 
 
 def call_tool(system: str, content, tool_name: str, description: str, schema: dict, modelo: str | None = None,
-              max_tokens: int = 6000, max_rounds: int = 3) -> dict:
+              max_tokens: int = 16000, max_rounds: int = 3) -> dict:
     modelo = modelo or config.load_studio().modelo_claude
     tools = [{"name": tool_name, "description": description, "input_schema": schema}]
     messages = [{"role": "user", "content": content}]

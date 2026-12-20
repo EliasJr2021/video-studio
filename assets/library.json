@@ -2,6 +2,238 @@
   "versao": 1,
   "itens": [
     {
+      "id": "camada_clara",
+      "tipo": "camada",
+      "arquivo": "assets/music/camada_clara.mp3",
+      "humor": [
+        "calmo"
+      ],
+      "duracao_s": 90.0,
+      "licenca": "Original (gerado por código, sem IA)",
+      "fonte": "studio/sintese.py",
+      "autor": "Estúdio de Vídeos",
+      "credito": "Camada de ambiente claro",
+      "sha256": "64756ed1eab2c5495993769b9ab6adf1094c14b557ddbb063597f9b82506e1ea",
+      "origem": "sintese"
+    },
+    {
+      "id": "camada_sombria",
+      "tipo": "camada",
+      "arquivo": "assets/music/camada_sombria.mp3",
+      "humor": [
+        "misterio",
+        "dramatico"
+      ],
+      "duracao_s": 90.0,
+      "licenca": "Original (gerado por código, sem IA)",
+      "fonte": "studio/sintese.py",
+      "autor": "Estúdio de Vídeos",
+      "credito": "Camada de ambiente sombrio",
+      "sha256": "4de3e400a7ef4b46a567a8610717ce6da1f33b9ac1b5f5bd006d72d011378eea",
+      "origem": "sintese"
+    },
+    {
+      "id": "beethoven_concerto1_i",
+      "tipo": "musica",
+      "arquivo": "assets/music/beethoven_concerto1_i.mp3",
+      "humor": [
+        "epico"
+      ],
+      "duracao_s": 480.0,
+      "licenca": "Public domain",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Ludwig_van_Beethoven_-_piano_concerto_no._1_in_c_major%2C_op._15_-_i._allegro_con_brio.ogg",
+      "autor": "Ludwig van Beethoven",
+      "credito": "Beethoven, Concerto para piano nº 1, 1º movimento (Musopen, domínio público)",
+      "sha256": "92b4615c5f0bed7f7a14b788c61e75b757a27a750877e29384289f3746e91904",
+      "origem": "commons"
+    },
+    {
+      "id": "beethoven_luar",
+      "tipo": "musica",
+      "arquivo": "assets/music/beethoven_luar.mp3",
+      "humor": [
+        "misterio",
+        "calmo"
+      ],
+      "duracao_s": 335.8,
+      "licenca": "Public domain",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Ludwig_van_Beethoven_-_sonata_no._14_in_c_sharp_minor_%27moonlight%27%2C_op._27_no._2_-_i._adagio_sostenuto.ogg",
+      "autor": "Ludwig van Beethoven",
+      "credito": "Beethoven, Sonata nº 14 (Ao luar), 1º movimento (Musopen, domínio público)",
+      "sha256": "21112db8d8767af08d0eb05cbad3307e80f0c428f0f29855a5f08fe21674d0db",
+      "origem": "commons"
+    },
+    {
+      "id": "beethoven_quarteto6_adagio",
+      "tipo": "musica",
+      "arquivo": "assets/music/beethoven_quarteto6_adagio.mp3",
+      "humor": [
+        "calmo",
+        "misterio"
+      ],
+      "duracao_s": 421.8,
+      "licenca": "CC0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Beethoven_StringQuartetNo.6inBFlatMajorOp.18_LudwigVanBeethoven-StringQuartetNo.6InBFlatMajorOp.18No.6-02-AdagioMaNonTroppo.ogg",
+      "autor": "Ludwig van Beethoven",
+      "credito": "Beethoven, Quarteto de cordas nº 6, Adagio (Musopen, domínio público)",
+      "sha256": "655533cfb057b2da136164d46dba7100a4faed5cba325eba735a3252554c5b76",
+      "origem": "commons"
+    },
+    {
+      "id": "beethoven_sinfonia4_i",
+      "tipo": "musica",
+      "arquivo": "assets/music/beethoven_sinfonia4_i.mp3",
+      "humor": [
+        "epico"
+      ],
+      "duracao_s": 480.0,
+      "licenca": "Public domain",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Ludwig_van_Beethoven_-_symphony_no._4_in_b_flat_major%2C_op._60_-_i._adagio_-_allegro_vivace.ogg",
+      "autor": "Ludwig van Beethoven",
+      "credito": "Beethoven, Sinfonia nº 4, 1º movimento (Musopen, domínio público)",
+      "sha256": "8dfd970a696f31fe8e2c22758c4d4e7505c8afcc9901061f25dbd5fc12b69b77",
+      "origem": "commons"
+    },
+    {
+      "id": "beethoven_sonata31_iii",
+      "tipo": "musica",
+      "arquivo": "assets/music/beethoven_sonata31_iii.mp3",
+      "humor": [
+        "misterio",
+        "calmo"
+      ],
+      "duracao_s": 480.0,
+      "licenca": "Public domain",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Ludwig_van_Beethoven_-_sonata_no._31_in_a_flat_major%2C_op._110_-_iii._adagio%2C_ma_non_troppo.ogg",
+      "autor": "Ludwig van Beethoven",
+      "credito": "Beethoven, Sonata nº 31, Adagio ma non troppo (Musopen, domínio público)",
+      "sha256": "2b2bbfec4ce5cb7baf7e1886fce99d7d6a9c5a3922cb479bbcec638485f200b3",
+      "origem": "commons"
+    },
+    {
+      "id": "chopin_balada_4",
+      "tipo": "musica",
+      "arquivo": "assets/music/chopin_balada_4.mp3",
+      "humor": [
+        "dramatico"
+      ],
+      "duracao_s": 480.0,
+      "licenca": "Public domain",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Chopin%2C_Fr%C3%A9d%C3%A9ric_-_Ballade_no._4_in_f_minor%2C_op._52.ogg",
+      "autor": "Frédéric Chopin",
+      "credito": "Chopin, Balada nº 4 em fá menor, op. 52 (Musopen, domínio público)",
+      "sha256": "6d3b35ae8aefcb9cb3917562c131f1e658bc7565f2aa446ce239ac02d1500ac3",
+      "origem": "commons"
+    },
+    {
+      "id": "chopin_mazurca_4",
+      "tipo": "musica",
+      "arquivo": "assets/music/chopin_mazurca_4.mp3",
+      "humor": [
+        "calmo",
+        "misterio"
+      ],
+      "duracao_s": 335.0,
+      "licenca": "Public domain",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Frederic_Chopin_-_mazurka_no._4_in_a_minor%2C_op._17.ogg",
+      "autor": "Frédéric Chopin",
+      "credito": "Chopin, Mazurca nº 4 em lá menor, op. 17 (Musopen, domínio público)",
+      "sha256": "226e6f7ffdac46e25e422159b6700279bc8fddc9d97cdf50a44c1c5c41b9d4e1",
+      "origem": "commons"
+    },
+    {
+      "id": "chopin_noturno_9_2",
+      "tipo": "musica",
+      "arquivo": "assets/music/chopin_noturno_9_2.mp3",
+      "humor": [
+        "calmo"
+      ],
+      "duracao_s": 253.1,
+      "licenca": "Public domain",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Frederic_Chopin_-_Nocturne_Eb_major_Opus_9%2C_number_2.ogg",
+      "autor": "The Al Goldstein collection in the Pandora Music repository at ibiblio.org.",
+      "credito": "Chopin, Noturno op. 9 nº 2 (Musopen, domínio público)",
+      "sha256": "64878b53445fba673f61ba47a78456bd37018d8f013d50e4a2a9f8016af282c7",
+      "origem": "commons"
+    },
+    {
+      "id": "dvorak_sinfonia9_i",
+      "tipo": "musica",
+      "arquivo": "assets/music/dvorak_sinfonia9_i.mp3",
+      "humor": [
+        "epico",
+        "dramatico"
+      ],
+      "duracao_s": 480.0,
+      "licenca": "Public domain",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Antonin_Dvorak_-_symphony_no._9_in_e_minor_%27from_the_new_world%27%2C_op._95_-_i._adagio_-_allegro_molto.ogg",
+      "autor": "Antonín Dvořák",
+      "credito": "Dvořák, Sinfonia nº 9 (Do Novo Mundo), 1º movimento (Musopen, domínio público)",
+      "sha256": "cff8cb001e70ea2fd915579ee62364e920631e25d548347949ebdc7e67ca340f",
+      "origem": "commons"
+    },
+    {
+      "id": "glazunov_canto_menestrel",
+      "tipo": "musica",
+      "arquivo": "assets/music/glazunov_canto_menestrel.mp3",
+      "humor": [
+        "calmo"
+      ],
+      "duracao_s": 232.0,
+      "licenca": "Public domain",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Alexander_Glazunov_-_chant_du_menestrel%2C_op._71.ogg",
+      "autor": "Composer: Alexander Glazunov (Глазунов, Александр Константинович)",
+      "credito": "Glazunov, Canto do menestrel (Musopen, domínio público)",
+      "sha256": "8db6fe9174c2cb1cf83720f0d7b80b50fcded798145922e794447b76e2d437b1",
+      "origem": "commons"
+    },
+    {
+      "id": "rachmaninoff_concerto2_i",
+      "tipo": "musica",
+      "arquivo": "assets/music/rachmaninoff_concerto2_i.mp3",
+      "humor": [
+        "dramatico"
+      ],
+      "duracao_s": 480.0,
+      "licenca": "Public domain",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Sergei_Rachmaninoff_-_piano_concerto_no._2_in_c_minor%2C_op._18_-_i._moderato.ogg",
+      "autor": "Sergei Rachmaninoff",
+      "credito": "Rachmaninoff, Concerto para piano nº 2, 1º movimento (Musopen, domínio público)",
+      "sha256": "0e3b8f4e4e28af291e1f4bf5fb1ba49ffcfab6ce40a7d21980a5717cd9fb98e8",
+      "origem": "commons"
+    },
+    {
+      "id": "rachmaninoff_concerto2_ii",
+      "tipo": "musica",
+      "arquivo": "assets/music/rachmaninoff_concerto2_ii.mp3",
+      "humor": [
+        "calmo",
+        "misterio"
+      ],
+      "duracao_s": 480.0,
+      "licenca": "Public domain",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Sergei_Rachmaninoff_-_piano_concerto_no._2_in_c_minor%2C_op._18_-_ii._adagio_sostenuto.ogg",
+      "autor": "Sergei Rachmaninoff",
+      "credito": "Rachmaninoff, Concerto para piano nº 2, Adagio sostenuto (Musopen, domínio público)",
+      "sha256": "6af2b6bfd1d3f3bd845184f6db9bb54289191de011880c851c4174edb653c936",
+      "origem": "commons"
+    },
+    {
+      "id": "tchaikovsky_patetica_iv",
+      "tipo": "musica",
+      "arquivo": "assets/music/tchaikovsky_patetica_iv.mp3",
+      "humor": [
+        "dramatico"
+      ],
+      "duracao_s": 480.0,
+      "licenca": "Public domain",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Tchaikovsky%2C_Symphony_No._6_in_B_minor%2C_Op._74%2C_%27Pathetique%27_-_IV._Finale_Adagio_lamentoso.ogg",
+      "autor": "Pyotr Ilyich Tchaikovsky",
+      "credito": "Tchaikovsky, Sinfonia nº 6 (Patética), Finale (Musopen, domínio público)",
+      "sha256": "192bbc94a3c023917ebbcc07e199d981e5ce32c6b560b5507c8053ad6f93873b",
+      "origem": "commons"
+    },
+    {
       "id": "impacto_grave",
       "tipo": "sfx",
       "arquivo": "assets/sfx/impacto_grave.wav",

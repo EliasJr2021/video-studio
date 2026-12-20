@@ -27,6 +27,12 @@ Esperado agora: configuração ✅, sites ✅, Anthropic ✅ (se criada) e o res
 2. Rode o **Diagnóstico**: deve aparecer ✅ `Biblioteca de ativos` com pelo menos 6 músicas.
 3. Nos vídeos, a descrição leva o crédito da música (cortesia pedida pela Musopen).
 
+## Passo 5 — roteiro do vídeo vertical
+1. *Actions › Gerar roteiro › Run workflow*: escolha a marca (slug vazio = próximo da fila; **não** marque “registrar” nos testes).
+2. Baixe o artefato `roteiro-<marca>` e leia `roteiro.md`: blocos de narração, imagem prevista, valor original, legenda e hashtags.
+3. O motor lê o artigo pela API do site, varia a fórmula em relação aos vídeos anteriores, escreve com o Claude no tamanho certo, recusa roteiros que copiam o artigo (>20% em sequências de 8 palavras) ou se parecem com os anteriores, faz revisão independente e marca temas sensíveis como **exige decisão humana**.
+4. Código de saída 3 (aviso amarelo) = roteiro salvo, mas precisa da sua decisão.
+
 ## Estrutura
 - `studio.yaml`: limites e regras globais (duração, orçamento, conformidade).
 - `brands/*.yaml`: uma marca por arquivo (site, redes, voz, cadência, tema, séries).

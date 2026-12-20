@@ -62,6 +62,7 @@ class Voz(BaseModel):
     provedor: Literal["google", "azure"] = "google"
     nome: str = ""
     velocidade: float = Field(1.0, ge=0.8, le=1.2)
+    palavras_por_s: float = Field(2.5, ge=1.5, le=3.5)   # calibrado no passo 6
 
 
 class Tema(BaseModel):
@@ -84,6 +85,8 @@ class Brand(BaseModel):
     nome: str
     site: str = Field(pattern=r"^https://[^/\s]+$")
     idioma: Literal["pt-BR"] = "pt-BR"
+    selecao: Literal["datas", "artigos"] = "artigos"   # datas: só páginas de data (História em Dia)
+    tom: str = ""
     redes: Redes = Redes()
     voz: Voz = Voz()
     cadencia: Cadencia = Cadencia()

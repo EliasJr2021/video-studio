@@ -2,14 +2,17 @@ id: pratikamente
 nome: Pratikamente
 site: https://pratikamente.com.br
 idioma: pt-BR
+selecao: artigos
+tom: "curioso, claro e acessível; explica ciência sem exagero; mistérios sempre como hipótese, relato ou lenda, nunca como fato"
 redes:
   instagram: "@pratikamente.ofc"
   youtube: ""        # preencher no passo 2
   tiktok: ""         # preencher no passo 2
 voz:
   provedor: google
-  nome: "pt-BR-Chirp3-HD-Zephyr"           # escolhida no passo 3
+  nome: ""           # escolhida no passo 3
   velocidade: 1.0
+  palavras_por_s: 2.5   # será calibrado no passo 6
 cadencia:
   vertical_por_dia: 1
   longos_por_semana: 2

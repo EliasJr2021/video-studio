@@ -1,0 +1,74 @@
+name: Gerar roteiro
+
+on:
+  workflow_dispatch:
+    inputs:
+      marca:
+        description: "Marca"
+        type: choice
+        options: [pratikamente, historia]
+        default: pratikamente
+      slug:
+        description: "Slug do artigo (vazio = próximo da fila)"
+        required: false
+        default: ""
+      registrar:
+        description: "Registrar o artigo como usado (consome a fila)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  roteiro:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Gerar roteiro
+        id: gerar
+        run: |
+          set +e
+          ARGS="--marca $MARCA"
+          if [ -n "$SLUG" ]; then ARGS="$ARGS --slug $SLUG"; fi
+          if [ "$REGISTRAR" = "true" ]; then ARGS="$ARGS --registrar"; fi
+          python -m studio.gerar_roteiro $ARGS
+          rc=$?
+          if [ "$rc" = "3" ]; then
+            echo "::warning::Roteiro gerado, mas exige decisão humana antes de seguir (veja o artefato)."
+            exit 0
+          fi
+          exit $rc
+        env:
+          MARCA: ${{ inputs.marca }}
+          SLUG: ${{ inputs.slug }}
+          REGISTRAR: ${{ inputs.registrar }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          CLAUDE_MODEL: ${{ vars.CLAUDE_MODEL }}
+      - name: Guardar o roteiro (baixe em Artifacts)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: roteiro-${{ inputs.marca }}
+          path: out/roteiros/
+          if-no-files-found: warn
+      - name: Gravar o estado
+        if: inputs.registrar == true && steps.gerar.outcome == 'success'
+        run: |
+          git config user.name "video-studio-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add state
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "estado: roteiro $MARCA"
+          git pull --rebase --autostash
+          git push
+        env:
+          MARCA: ${{ inputs.marca }}

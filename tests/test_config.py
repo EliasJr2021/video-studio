@@ -17,7 +17,9 @@ def test_repo_configs_are_valid():
     assert set(brands) == {"historia", "pratikamente"}
     assert studio.limites.vertical_min_s > 60 and studio.limites.vertical_max_s <= 90
     assert studio.conformidade.rotulos_ia_obrigatorios and not studio.conformidade.feito_para_criancas
+    assert brands["historia"].selecao == "datas" and brands["pratikamente"].selecao == "artigos"
     for b in brands.values():
+        assert brands[b.id].tom and 1.5 <= b.voz.palavras_por_s <= 3.5
         assert b.site.startswith("https://") and b.cadencia.vertical_por_dia >= 1
 
 

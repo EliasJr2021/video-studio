@@ -6,7 +6,20 @@ import unicodedata
 import requests
 from bs4 import BeautifulSoup
 
+from requests.adapters import HTTPAdapter
+from urllib3.util.retry import Retry
+
 from .config import Brand
+
+
+def nova_sessao() -> requests.Session:
+    """Sessão com novas tentativas (rede instável do runner) e User-Agent identificado."""
+    s = requests.Session()
+    r = Retry(total=6, connect=6, read=3, backoff_factor=3, status_forcelist=(429, 500, 502, 503, 504), allowed_methods=None)
+    s.mount("https://", HTTPAdapter(max_retries=r))
+    s.mount("http://", HTTPAdapter(max_retries=r))
+    s.headers["User-Agent"] = "video-studio/1.0 (+leitura dos próprios sites)"
+    return s
 
 UA = {"User-Agent": "VideoStudioBot/1.0 (+https://github.com/EliasJr2021/video-studio)"}
 MESES = ["janeiro", "fevereiro", "marco", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"]
@@ -40,7 +53,7 @@ def elegivel(brand: Brand, titulo: str, slug: str) -> bool:
 
 
 def listar(brand: Brand, sessao=None) -> list[dict]:
-    s = sessao or requests.Session()
+    s = sessao or nova_sessao()
     s.headers.update(UA)
     posts, pagina = [], 1
     while True:
@@ -78,7 +91,7 @@ def html_para_texto(markup: str) -> str:
 
 
 def conteudo(brand: Brand, post: dict, sessao=None) -> dict:
-    s = sessao or requests.Session()
+    s = sessao or nova_sessao()
     s.headers.update(UA)
     r = s.get(f"{brand.site}/wp-json/wp/v2/posts/{post['id']}", timeout=40, params={"_fields": "id,content,yoast_head_json"})
     r.raise_for_status()

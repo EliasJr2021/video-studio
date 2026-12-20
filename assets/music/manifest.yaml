@@ -11,10 +11,14 @@ faixas:
     titulo: "Frederic Chopin - Nocturne Eb major Opus 9, number 2.ogg"
     obra: Chopin, Noturno op. 9 nº 2
     humor: [calmo]
-  - id: pachelbel_canon
-    titulo: "Pachelbel's Canon.ogg"
-    obra: Pachelbel, Cânon em Ré
-    humor: [calmo]
+  - id: chopin_mazurca_4
+    titulo: "Frederic Chopin - mazurka no. 4 in a minor, op. 17.ogg"
+    obra: Chopin, Mazurca nº 4 em lá menor, op. 17
+    humor: [calmo, misterio]
+  - id: chopin_balada_4
+    titulo: "Chopin, Frédéric - Ballade no. 4 in f minor, op. 52.ogg"
+    obra: Chopin, Balada nº 4 em fá menor, op. 52
+    humor: [dramatico]
   - id: beethoven_quarteto6_adagio
     titulo: "Beethoven_StringQuartetNo.6inBFlatMajorOp.18_LudwigVanBeethoven-StringQuartetNo.6InBFlatMajorOp.18No.6-02-AdagioMaNonTroppo.ogg"
     obra: Beethoven, Quarteto de cordas nº 6, Adagio

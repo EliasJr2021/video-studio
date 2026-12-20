@@ -196,6 +196,11 @@ def gerar_sintese(root: Path, itens: dict) -> int:
 
 
 def main(root: Path = ROOT) -> int:
+    faltando = [b for b in ("ffmpeg", "ffprobe") if not shutil.which(b)]
+    if faltando:
+        print(f"❌ {', '.join(faltando)} não encontrado. No GitHub o workflow instala o ffmpeg; "
+              "localmente, instale o ffmpeg e tente de novo.")
+        return 2
     manifest = yaml.safe_load((root / "assets" / "music" / "manifest.yaml").read_text(encoding="utf-8"))["faixas"]
     itens = carregar_biblioteca(root)
     sessao = requests.Session()

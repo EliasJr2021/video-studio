@@ -9,7 +9,7 @@ import yaml
 from studio import ativos, biblioteca, sintese
 
 ROOT = Path(__file__).resolve().parent.parent
-pytestmark = pytest.mark.skipif(not shutil.which("ffmpeg"), reason="ffmpeg ausente")
+com_ffmpeg = pytest.mark.skipif(not shutil.which("ffmpeg"), reason="ffmpeg ausente")
 
 
 def test_license_policy():
@@ -80,6 +80,7 @@ def wav_bytes(tmp_path):
 ITEM = {"id": "teste", "titulo": "Faixa.ogg", "obra": "Autor, Obra", "humor": ["calmo"]}
 
 
+@com_ffmpeg
 def test_process_track_ok(tmp_path, wav_bytes):
     ent, msg = ativos.processar_faixa(FakeSession(wav=wav_bytes), ITEM, tmp_path, tmp_path / "dl")
     assert msg == "ok" and ent["tipo"] == "musica" and ent["licenca"] == "CC0"
@@ -87,6 +88,7 @@ def test_process_track_ok(tmp_path, wav_bytes):
     assert "Musopen" in ent["credito"] and ent["fonte"].startswith("https://commons.wikimedia.org/wiki/File:")
 
 
+@com_ffmpeg
 def test_process_track_rejects_bad_license_and_missing(tmp_path, wav_bytes):
     ent, msg = ativos.processar_faixa(FakeSession(licenca="CC BY-SA 4.0", wav=wav_bytes), ITEM, tmp_path, tmp_path / "dl")
     assert ent is None and "licença" in msg and not (tmp_path / "assets/music/teste.mp3").exists()
@@ -94,6 +96,7 @@ def test_process_track_rejects_bad_license_and_missing(tmp_path, wav_bytes):
     assert ent is None and "não encontrado" in msg
 
 
+@com_ffmpeg
 def test_process_track_rejects_too_short(tmp_path):
     p = tmp_path / "curto.wav"
     sintese.salvar_wav(p, sintese.camada("claro", dur=8.0))
@@ -101,6 +104,7 @@ def test_process_track_rejects_too_short(tmp_path):
     assert ent is None and "curta" in msg
 
 
+@com_ffmpeg
 def test_full_run_is_idempotent_and_writes_ledger(tmp_path, monkeypatch, wav_bytes):
     (tmp_path / "assets/music").mkdir(parents=True)
     shutil.copy(ROOT / "assets/LICENSES.md", tmp_path / "assets/LICENSES.md")
@@ -122,6 +126,7 @@ def test_full_run_is_idempotent_and_writes_ledger(tmp_path, monkeypatch, wav_byt
     assert (tmp_path / "assets/LICENSES.md").read_text(encoding="utf-8").count(ativos.MARCA_INI) == 1
 
 
+@com_ffmpeg
 def test_run_fails_when_too_few_tracks(tmp_path, monkeypatch):
     (tmp_path / "assets/music").mkdir(parents=True)
     (tmp_path / "assets/music/manifest.yaml").write_text(yaml.dump({"faixas": [ITEM]}), encoding="utf-8")
@@ -144,3 +149,19 @@ def test_library_selection(tmp_path):
     assert biblioteca.escolher_musica("misterio", "x", root=tmp_path)["tipo"] == "musica"     # humor sem faixa: cai para qualquer
     assert biblioteca.efeito("s1", tmp_path)["tipo"] == "sfx" and biblioteca.efeito("nada", tmp_path) is None
     assert biblioteca.creditos([itens["m0"], itens["m1"], itens["s1"]]) == "Música: Obra 0 (Musopen)\nMúsica: Obra 1 (Musopen)"
+
+
+def test_fails_fast_without_ffmpeg(tmp_path, monkeypatch, capsys):
+    monkeypatch.setattr(ativos.shutil, "which", lambda b: None)
+    assert ativos.main(tmp_path) == 2
+    assert "ffmpeg" in capsys.readouterr().out and not (tmp_path / "assets").exists()
+
+
+def test_manifest_has_no_cc_by_sa_track():
+    ids = [f["id"] for f in yaml.safe_load((ROOT / "assets/music/manifest.yaml").read_text(encoding="utf-8"))["faixas"]]
+    assert "pachelbel_canon" not in ids        # CC BY-SA 3.0: recusada pela política de licenças
+
+
+def test_workflows_install_ffmpeg():
+    for nome in ("ativos.yml", "doctor.yml"):
+        assert "apt-get install -y ffmpeg" in (ROOT / ".github/workflows" / nome).read_text(encoding="utf-8")

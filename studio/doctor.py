@@ -7,6 +7,8 @@ Status: OK · PENDENTE (ainda não configurado; esperado nas primeiras etapas) �
 """
 import argparse
 import json
+import shutil
+import subprocess
 import sys
 from dataclasses import dataclass
 
@@ -158,6 +160,17 @@ def check_biblioteca() -> Check:
                  detalhe if tipos["musica"] >= 6 else detalhe + " (esperado: pelo menos 6 músicas)")
 
 
+def check_ffmpeg() -> Check:
+    exe = shutil.which("ffmpeg")
+    if not exe or not shutil.which("ffprobe"):
+        return Check("FFmpeg", PENDENTE, "não encontrado (os workflows instalam; localmente, instale o ffmpeg)")
+    try:
+        versao = subprocess.run([exe, "-version"], capture_output=True, text=True, timeout=15).stdout.splitlines()[0]
+    except Exception as e:  # noqa: BLE001
+        return Check("FFmpeg", FALHA, type(e).__name__)
+    return Check("FFmpeg", OK, versao[:70])
+
+
 def check_futuras() -> list[Check]:
     return [Check("YouTube (OAuth)", PENDENTE, "etapa futura (publicação)"),
             Check("TikTok (API)", PENDENTE, "etapa futura (publicação)"),
@@ -174,6 +187,7 @@ def run() -> list[Check]:
     checks += [c for c in (check_voz_escolhida(b) for b in brands.values()) if c]
     checks += [check_site(b) for b in brands.values()]
     checks.append(check_biblioteca())
+    checks.append(check_ffmpeg())
     checks += check_futuras()
     return checks
 

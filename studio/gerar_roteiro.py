@@ -57,13 +57,16 @@ def executar(marca: str, slug: str | None = None, registrar: bool = False, root:
     m = rot.metas(brand, studio)
     r, problemas = rot.gerar(brand, studio, artigo, formula, est["historico"])
     rev = revisao.revisar(r, artigo, studio)
-    if rev.veredito == "ajustar":
-        print("Revisão pediu ajustes; refazendo uma vez.", flush=True)
-        r, problemas = rot.gerar(brand, studio, artigo, formula, est["historico"], feedback=rev.correcoes + rev.problemas_fidelidade)
+    for tentativa in range(2):
+        if rev.veredito == "ok":
+            break
+        print(f"Revisão: {rev.veredito}; refazendo ({tentativa + 1}/2).", flush=True)
+        fb = rev.correcoes + rev.problemas_fidelidade + rev.motivos
+        r, problemas = rot.gerar(brand, studio, artigo, formula, est["historico"], feedback=fb)
         rev = revisao.revisar(r, artigo, studio)
-        if rev.veredito == "ajustar":
-            rev.veredito = "reter"
-            rev.motivos.append("ainda havia ajustes pendentes após uma refação")
+    if rev.veredito != "ok":
+        rev.veredito = "reter"
+        rev.motivos.append("ainda havia pendências após as refações")
     humano = revisao.exige_humano(rev, r) or bool(problemas)
 
     pasta = saida / marca / post["slug"]

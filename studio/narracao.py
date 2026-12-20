@@ -112,7 +112,12 @@ def transcrever_whisper(wav: Path) -> list[tuple[str, float, float]]:
             import traceback
             print("⚠️ Falha ao carregar o Whisper:\n" + "".join(traceback.format_exc().splitlines(True)[-8:]), flush=True)
             raise
-    segs, _ = _MODELO.transcribe(str(wav), language="pt", word_timestamps=True, vad_filter=False)
+    x, sr = ler_wav(wav.read_bytes())
+    from scipy.signal import resample_poly
+    from math import gcd
+    g = gcd(16000, sr)
+    audio = resample_poly(x, 16000 // g, sr // g).astype(np.float32)  # evita o decodificador de áudio (av) do faster-whisper
+    segs, _ = _MODELO.transcribe(audio, language="pt", word_timestamps=True, vad_filter=False)
     return [(w.word.strip(), float(w.start or 0.0), float(w.end or 0.0)) for s in segs for w in (s.words or [])]
 
 

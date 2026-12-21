@@ -23,7 +23,7 @@ class Prov:
 
     def available(self): return True
 
-    def generate(self, prompt):
+    def generate(self, prompt, seed=None):
         self.chamadas += 1
         if self.chamadas <= self.falhas:
             raise imagens.ProviderError("bloqueada", blocked=True)
@@ -73,11 +73,11 @@ def test_fluxo_completo(amb, monkeypatch):
 
 
 def test_qa_reprova_e_cai_no_reserva(amb, monkeypatch):
-    respostas = iter([False, False] + [True] * 20)
+    respostas = iter([False] * 3 + [True] * 20)
     monkeypatch.setattr(llm, "call_tool", lambda *a, **k: {"aprovada": next(respostas), "problemas": ["texto"], "descricao_curta": "c"})
     g, c = Prov("gemini"), Prov("cloudflare")
     assert cenas.executar("pratikamente", "a1", root=amb, saida=amb / "o", provs=[g, c]) == 0
-    assert g.chamadas >= 2 and c.chamadas >= 1
+    assert g.chamadas >= 3 and c.chamadas >= 1
 
 
 def test_placeholder_quando_tudo_reprova(amb, monkeypatch):
@@ -95,6 +95,23 @@ def test_orcamento_bloqueia(amb, monkeypatch):
     assert cenas.executar("pratikamente", "a1", root=amb, saida=amb / "o", provs=[Prov("gemini")]) == 3
     r = (amb / "o/pratikamente/a1/relatorio.md").read_text()
     assert "Cartão neutro" in r
+
+
+def test_provedor_fatal_e_desativado(amb, monkeypatch):
+    monkeypatch.setattr(llm, "call_tool", qa(True))
+
+    class Ruim(Prov):
+        def generate(self, prompt, seed=None):
+            self.chamadas += 1
+            raise imagens.ProviderError("403", fatal=True)
+    ruim, bom = Ruim("gemini"), Prov("cloudflare")
+    assert cenas.executar("pratikamente", "a1", root=amb, saida=amb / "o", provs=[ruim, bom]) == 0
+    assert ruim.chamadas == 1 and bom.chamadas == 4
+
+
+def test_prompt_abstrato_para_mapa():
+    p = imagens.prompt_imagem("blueprint", "x", "map of the atlantic", False, tipo="mapa")
+    assert "NO map labels" in p and "NO map labels" not in imagens.prompt_imagem("blueprint", "x", "a ship", False)
 
 
 def test_bloqueia_sem_tempos_e_humano(amb):

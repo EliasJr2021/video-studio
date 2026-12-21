@@ -44,7 +44,7 @@ class Gemini:
     def available(self) -> bool:
         return bool(config.secret("GEMINI_API_KEY"))
 
-    def generate(self, prompt: str) -> bytes:
+    def generate(self, prompt: str, seed: int | None = None) -> bytes:
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{self.modelo}:generateContent"
         body = {"contents": [{"parts": [{"text": prompt}]}],
                 "generationConfig": {"responseModalities": ["TEXT", "IMAGE"], "imageConfig": {"aspectRatio": "9:16"}}}
@@ -77,13 +77,13 @@ class Cloudflare:
     def available(self) -> bool:
         return bool(config.secret("CLOUDFLARE_ACCOUNT_ID") and config.secret("CLOUDFLARE_API_TOKEN"))
 
-    def generate(self, prompt: str) -> bytes:
+    def generate(self, prompt: str, seed: int | None = None) -> bytes:
         url = (f"https://api.cloudflare.com/client/v4/accounts/{config.secret('CLOUDFLARE_ACCOUNT_ID')}"
                "/ai/run/@cf/black-forest-labs/flux-1-schnell")
         r = None
         for tentativa in range(3):
             r = requests.post(url, headers={"Authorization": f"Bearer {config.secret('CLOUDFLARE_API_TOKEN')}"},
-                              json={"prompt": prompt[:2000], "steps": 6}, timeout=120)
+                              json={"prompt": prompt[:2000], "steps": 6, **({"seed": seed} if seed is not None else {})}, timeout=120)
             if r.status_code in (429, 500, 502, 503, 504):
                 time.sleep(4 * (tentativa + 1))
                 continue
@@ -137,9 +137,15 @@ class Orcamento:
 
 
 # ───────── prompt, formato e checagem ─────────
-def prompt_imagem(estilo: str, cores: str, descricao: str, sensivel: bool, feedback: list[str] | None = None) -> str:
+ABSTRATOS = {"mapa", "lista", "linha_do_tempo", "comparacao", "titulo"}
+
+
+def prompt_imagem(estilo: str, cores: str, descricao: str, sensivel: bool, feedback: list[str] | None = None, tipo: str = "imagem") -> str:
     simb = (" Depict the topic symbolically and without graphic content: landscapes, objects, documents, maps or silhouettes seen from afar."
             if sensivel else "")
+    if tipo in ABSTRATOS:
+        simb += (" This is only a decorative background for text that will be added later: keep it atmospheric and simple, "
+                 "with NO map labels, NO place names, NO charts, NO numbers, NO writing of any kind, and no fine details that could look like letters.")
     fb = (" Fix these problems found in the previous attempt: " + "; ".join(feedback) + ".") if feedback else ""
     return (f"{ESTILOS.get(estilo, estilo)} Color mood: {cores}.\n\nScene: {descricao}.{simb}\n\n"
             "Strict rules: vertical 9:16 composition with ONE clear main subject placed in the central area and empty space at the top and bottom; "
@@ -200,12 +206,12 @@ def placeholder(brand: config.Brand, rotulo: str) -> bytes:
 
 
 def gerar_imagem(descricao: str, estilo: str, brand: config.Brand, studio: config.Studio, provs: list, orc: Orcamento,
-                 sensivel: bool, tentativas_por_provedor: int = 2) -> dict:
+                 sensivel: bool, tentativas_por_provedor: int = 3, tipo: str = "imagem") -> dict:
     """Devolve {jpeg, provedor, descricao_curta, custo, tentativas, placeholder, motivo}."""
     cores = f"background {brand.tema.cor_fundo}, accent {brand.tema.cor_primaria}"
     gasto, n = 0.0, 0
     ultimo = ""
-    for prov in provs:
+    for prov in list(provs):
         feedback: list[str] = []
         custo = CUSTO[prov.name]
         for _ in range(tentativas_por_provedor):
@@ -214,7 +220,7 @@ def gerar_imagem(descricao: str, estilo: str, brand: config.Brand, studio: confi
                         "tentativas": n, "placeholder": True, "motivo": "orçamento esgotado"}
             n += 1
             try:
-                raw = prov.generate(prompt_imagem(estilo, cores, descricao, sensivel, feedback))
+                raw = prov.generate(prompt_imagem(estilo, cores, descricao, sensivel, feedback, tipo), seed=1000 * n + len(descricao))
                 orc.gastar(custo)
                 gasto += custo
                 jpeg = para_vertical(raw)
@@ -222,6 +228,8 @@ def gerar_imagem(descricao: str, estilo: str, brand: config.Brand, studio: confi
                 ultimo = str(e)
                 print(f"[imagens] {prov.name}: {e}", flush=True)
                 if e.fatal:
+                    print(f"[imagens] {prov.name} desativado nesta execução (erro de credencial/permissão).", flush=True)
+                    provs.remove(prov)
                     break
                 feedback = ["the previous generation was blocked or invalid; use a simpler, safer composition"]
                 continue

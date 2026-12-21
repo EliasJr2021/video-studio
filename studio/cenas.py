@@ -107,7 +107,7 @@ def executar(marca: str, slug: str, aprovado: bool = False, root: Path = config.
             m = json.loads((pasta / f"img_{i:02d}.json").read_text(encoding="utf-8"))
             print(f"[{i}/{len(roteiro['blocos'])}] reaproveitada ({m['provedor']})", flush=True)
         else:
-            r = imagens.gerar_imagem(desc, estilo, brand, studio, provs, orc, sensivel)
+            r = imagens.gerar_imagem(desc, estilo, brand, studio, provs, orc, sensivel, tipo=b["visual"]["tipo"])
             arq.write_bytes(r.pop("jpeg"))
             m = r
             (pasta / f"img_{i:02d}.json").write_text(json.dumps(m, ensure_ascii=False), encoding="utf-8")

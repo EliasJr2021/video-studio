@@ -1,0 +1,73 @@
+name: Gerar cenas
+
+on:
+  workflow_dispatch:
+    inputs:
+      marca:
+        description: "Marca"
+        type: choice
+        options: [pratikamente, historia]
+        default: pratikamente
+      slug:
+        description: "Slug do artigo (pasta em producao/<marca>/)"
+        required: true
+      aprovado:
+        description: "Aprovo o roteiro (obrigatório se ele exige decisão humana)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  cenas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Gerar imagens e plano de cenas
+        id: cenas
+        run: |
+          set +e
+          ARGS="--marca $MARCA --slug $SLUG"
+          if [ "$APROVADO" = "true" ]; then ARGS="$ARGS --aprovado"; fi
+          python -m studio.cenas $ARGS
+          rc=$?
+          if [ "$rc" = "3" ]; then
+            echo "::warning::Algumas cenas usaram cartão neutro (nenhuma imagem aprovada). Veja o contato.jpg."
+            exit 0
+          fi
+          exit $rc
+        env:
+          MARCA: ${{ inputs.marca }}
+          SLUG: ${{ inputs.slug }}
+          APROVADO: ${{ inputs.aprovado }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          CLAUDE_MODEL: ${{ vars.CLAUDE_MODEL }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      - name: Guardar (baixe em Artifacts)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cenas-${{ inputs.marca }}
+          path: out/cenas/
+          if-no-files-found: warn
+      - name: Gravar o gasto (state/gastos.json)
+        if: steps.cenas.outcome == 'success'
+        run: |
+          git config user.name "video-studio-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add state
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "estado: gastos de imagens"
+          git pull --rebase --autostash
+          git push

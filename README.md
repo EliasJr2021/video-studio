@@ -38,6 +38,12 @@ Esperado agora: configuração ✅, sites ✅, Anthropic ✅ (se criada) e o res
 2. *Actions › Gerar narração*: marca + slug (+ "aprovado" se o roteiro exigir decisão humana).
 3. Artefato `narracao-<marca>`: `narracao.mp3/.wav`, `tempos.json` (início/fim de cada bloco e palavra) e `relatorio.md` (duração, palavras/s medidas, velocidade sugerida).
 
+## Passo 7 — imagens e plano de cenas
+1. Rode *Gerar narração* (agora ela também salva `tempos.json` em `producao/`).
+2. *Actions › Gerar cenas*: marca + slug (+ "aprovado" se o roteiro exigir decisão humana).
+3. Artefato `cenas-<marca>`: `img_01…jpg` (1080×1920), `contato.jpg` (todas as imagens numa folha), `cenas.json` (imagem, movimento, texto de tela e palavras de cada cena, nos tempos da narração) e `relatorio.md`.
+4. Cada imagem é conferida pelo Claude (sem texto, sem pessoas reais, sem violência, fiel ao briefing); se reprovada, tenta de novo e depois no provedor reserva; sem aprovação, vira cartão neutro (aviso amarelo). O gasto fica em `state/gastos.json` (limite diário e mensal em `studio.yaml`).
+
 ## Estrutura
 - `studio.yaml`: limites e regras globais (duração, orçamento, conformidade).
 - `brands/*.yaml`: uma marca por arquivo (site, redes, voz, cadência, tema, séries).

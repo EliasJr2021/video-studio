@@ -44,6 +44,12 @@ Esperado agora: configuração ✅, sites ✅, Anthropic ✅ (se criada) e o res
 3. Artefato `cenas-<marca>`: `img_01…jpg` (1080×1920), `contato.jpg` (todas as imagens numa folha), `cenas.json` (imagem, movimento, texto de tela e palavras de cada cena, nos tempos da narração) e `relatorio.md`.
 4. Cada imagem é conferida pelo Claude (sem texto, sem pessoas reais, sem violência, fiel ao briefing); se reprovada, tenta de novo e depois no provedor reserva; sem aprovação, vira cartão neutro (aviso amarelo). O gasto fica em `state/gastos.json` (limite diário e mensal em `studio.yaml`).
 
+## Passo 8 — montagem do vídeo
+*Actions › Produzir vídeo* (marca + slug, "aprovado" se o roteiro exigir) faz tudo numa execução: narração → imagens e cenas → vídeo.
+Artefato `video-<marca>`: `video.mp4` (1080×1920, 30 fps, −14 LUFS), `thumb.jpg`, `quadros/` (amostras), relatórios e `contato.jpg`.
+No vídeo: zoom/pan e transições suaves, texto de tela na palavra-âncora, legendas palavra a palavra, rótulo "Imagens geradas por IA" sempre visível, cartão final (marca + site), narração + música livre (atenuada sob a voz) + efeitos.
+Com "guardar imagens" marcado, as imagens vão para `producao/<marca>/<slug>/imagens/` e novos testes não gastam imagens de novo.
+
 ## Estrutura
 - `studio.yaml`: limites e regras globais (duração, orçamento, conformidade).
 - `brands/*.yaml`: uma marca por arquivo (site, redes, voz, cadência, tema, séries).

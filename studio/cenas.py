@@ -7,6 +7,7 @@ Código de saída: 0 ok; 2 roteiro exige decisão humana; 3 há imagens substitu
 import argparse
 import io
 import json
+import shutil
 import sys
 import unicodedata
 import re
@@ -77,11 +78,14 @@ def executar(marca: str, slug: str, aprovado: bool = False, root: Path = config.
         return 1
     brand = brands[marca]
     pr = root / "producao" / marca / slug
-    if not (pr / "roteiro.json").exists() or not (pr / "tempos.json").exists():
+    tempos_arq = root / "out" / "narracao" / marca / slug / "tempos.json"     # da mesma execução, se houver
+    if not tempos_arq.exists():
+        tempos_arq = pr / "tempos.json"
+    if not (pr / "roteiro.json").exists() or not tempos_arq.exists():
         print(f"❌ faltam roteiro.json/tempos.json em {pr}. Rode *Gerar roteiro* e *Gerar narração* antes.")
         return 1
     dados = json.loads((pr / "roteiro.json").read_text(encoding="utf-8"))
-    tempos = json.loads((pr / "tempos.json").read_text(encoding="utf-8"))
+    tempos = json.loads(tempos_arq.read_text(encoding="utf-8"))
     if dados.get("exige_humano") and not aprovado:
         print("⏸️ O roteiro exige decisão humana. Rode de novo com 'aprovado' marcado depois de revisar.")
         return 2
@@ -97,6 +101,11 @@ def executar(marca: str, slug: str, aprovado: bool = False, root: Path = config.
         return 1
     pasta = (saida or root / "out" / "cenas") / marca / slug
     pasta.mkdir(parents=True, exist_ok=True)
+    cache = pr / "imagens"                      # imagens já aprovadas numa execução anterior (evita gastar de novo)
+    if cache.is_dir():
+        for f in cache.glob("img_*"):
+            if not (pasta / f.name).exists():
+                shutil.copy(f, pasta / f.name)
     orc = imagens.Orcamento(studio, root)
     nomes, meta, total = [], [], 0.0
     for i, b in enumerate(roteiro["blocos"], 1):

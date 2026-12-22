@@ -1,0 +1,106 @@
+name: Produzir vídeo
+
+on:
+  workflow_dispatch:
+    inputs:
+      marca:
+        description: "Marca"
+        type: choice
+        options: [pratikamente, historia]
+        default: pratikamente
+      slug:
+        description: "Slug do artigo (pasta em producao/<marca>/)"
+        required: true
+      aprovado:
+        description: "Aprovo o roteiro (obrigatório se ele exige decisão humana)"
+        type: boolean
+        default: false
+      guardar_imagens:
+        description: "Guardar as imagens em producao/ para reaproveitar em novos testes (sem gastar de novo)"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: video-${{ inputs.marca }}
+  cancel-in-progress: false
+
+jobs:
+  video:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      PYTHONUNBUFFERED: "1"
+      MARCA: ${{ inputs.marca }}
+      SLUG: ${{ inputs.slug }}
+      APROVADO: ${{ inputs.aprovado }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Instalar ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: pip install -r requirements.txt -r requirements-audio.txt
+      - name: Cache do modelo Whisper
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: whisper-small-v1
+      - name: 1. Narração
+        run: |
+          ARGS="--marca $MARCA --slug $SLUG"
+          if [ "$APROVADO" = "true" ]; then ARGS="$ARGS --aprovado"; fi
+          python -m studio.narracao $ARGS
+        env:
+          GOOGLE_TTS_CREDENTIALS_JSON: ${{ secrets.GOOGLE_TTS_CREDENTIALS_JSON }}
+      - name: 2. Imagens e cenas
+        id: cenas
+        run: |
+          set +e
+          ARGS="--marca $MARCA --slug $SLUG"
+          if [ "$APROVADO" = "true" ]; then ARGS="$ARGS --aprovado"; fi
+          python -m studio.cenas $ARGS
+          rc=$?
+          if [ "$rc" = "3" ]; then echo "::warning::Algumas cenas usaram cartão neutro."; exit 0; fi
+          exit $rc
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          CLAUDE_MODEL: ${{ vars.CLAUDE_MODEL }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      - name: 3. Montar o vídeo
+        run: python -m studio.render --marca "$MARCA" --slug "$SLUG" --quadros
+      - name: Guardar o vídeo (baixe em Artifacts)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: video-${{ inputs.marca }}
+          path: |
+            out/video/
+            out/cenas/**/cenas.json
+            out/cenas/**/contato.jpg
+            out/cenas/**/relatorio.md
+            out/narracao/**/relatorio.md
+          if-no-files-found: warn
+      - name: Gravar imagens (reuso) e gasto
+        if: success()
+        run: |
+          git config user.name "video-studio-bot"
+          git config user.email "bot@users.noreply.github.com"
+          if [ "$GUARDAR" = "true" ] && [ -d "out/cenas/$MARCA/$SLUG" ]; then
+            mkdir -p "producao/$MARCA/$SLUG/imagens"
+            cp out/cenas/$MARCA/$SLUG/img_* "producao/$MARCA/$SLUG/imagens/" 2>/dev/null || true
+            git add "producao/$MARCA/$SLUG/imagens"
+          fi
+          git add state
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "producao: imagens e gastos $MARCA/$SLUG"
+          git pull --rebase --autostash
+          git push
+        env:
+          GUARDAR: ${{ inputs.guardar_imagens }}

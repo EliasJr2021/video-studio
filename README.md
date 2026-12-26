@@ -56,3 +56,12 @@ Com "guardar imagens" marcado, as imagens vão para `producao/<marca>/<slug>/ima
 - `studio/`: código (`config.py`, `doctor.py`).
 - `assets/`: fontes (OFL), música CC0 e registro de licenças.
 - `tests/`: `pip install -r requirements-dev.txt && python -m pytest -q`.
+
+## Passo 9 — Controle de qualidade, aprovação e pacote de publicação
+
+1. **QC automático** (`python -m studio.qc`): checa formato, duração, volume (LUFS), silêncios, rótulo de IA, revisão do roteiro e, com visão do Claude, legendas/imagens. Veredito: `aprovado_auto`, `revisar` ou `reprovado` (reprovado não vai para aprovação). Gera `qc.json` e `qc.md`.
+2. **Aprovação**: no workflow *Produzir vídeo*, marque **enviar_para_aprovacao**. Abre uma Issue com o vídeo, o QC e o texto de publicação.
+3. **Decisão** (só o dono do repositório): comente `/aprovar` ou `/rejeitar motivo`. Aprovar registra o artigo como usado e comenta o pacote (vídeo, miniatura, título, descrição). Rejeitar descarta o artigo.
+4. A publicação é manual por enquanto (rótulo de IA ligado; não é conteúdo para crianças). Upload automático vem nos próximos passos.
+
+O vídeo fica na branch `aprovacao` (sem histórico, só os 6 últimos).

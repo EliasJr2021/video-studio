@@ -377,6 +377,7 @@ def executar(marca: str, slug: str, quadros: bool = False, root: Path = config.R
            f"Música: {info['musica'] or 'nenhuma'} (clima {info['humor']})", f"Rótulo de IA: sempre visível · cartão final com marca e site"]
     if info["credito"]:
         rel.append(f"Crédito para a descrição: {info['credito']}")
+    (pv / "audio_info.json").write_text(json.dumps(info, ensure_ascii=False), encoding="utf-8")
     (pv / "relatorio.md").write_text("\n".join(rel) + "\n", encoding="utf-8")
     print("\n".join(rel))
     return 0

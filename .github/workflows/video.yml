@@ -15,6 +15,10 @@ on:
         description: "Aprovo o roteiro (obrigatório se ele exige decisão humana)"
         type: boolean
         default: false
+      enviar_para_aprovacao:
+        description: "Depois do controle de qualidade, abrir a Issue de aprovação (/aprovar, /rejeitar)"
+        type: boolean
+        default: false
       guardar_imagens:
         description: "Guardar as imagens em producao/ para reaproveitar em novos testes (sem gastar de novo)"
         type: boolean
@@ -22,6 +26,7 @@ on:
 
 permissions:
   contents: write
+  issues: write
 
 concurrency:
   group: video-${{ inputs.marca }}
@@ -75,6 +80,24 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       - name: 3. Montar o vídeo
         run: python -m studio.render --marca "$MARCA" --slug "$SLUG" --quadros
+      - name: 4. Controle de qualidade
+        id: qc
+        run: |
+          set +e
+          python -m studio.qc --marca "$MARCA" --slug "$SLUG"
+          rc=$?
+          if [ "$rc" = "4" ]; then echo "::error::Vídeo reprovado no controle de qualidade (veja qc.md no artefato)."; fi
+          echo "rc=$rc" >> "$GITHUB_OUTPUT"
+          exit 0
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          CLAUDE_MODEL: ${{ vars.CLAUDE_MODEL }}
+      - name: 5. Enviar para aprovação (Issue)
+        if: inputs.enviar_para_aprovacao == true && steps.qc.outputs.rc == '0'
+        run: python -m studio.aprovacao --marca "$MARCA" --slug "$SLUG"
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
       - name: Guardar o vídeo (baixe em Artifacts)
         if: always()
         uses: actions/upload-artifact@v4

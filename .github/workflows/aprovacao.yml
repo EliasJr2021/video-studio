@@ -1,0 +1,40 @@
+name: Aprovação de vídeos
+
+on:
+  issue_comment:
+    types: [created]
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: aprovacao
+  cancel-in-progress: false
+
+jobs:
+  comando:
+    # só comentários que começam com /aprovar ou /rejeitar em Issues (não em PRs)
+    if: ${{ !github.event.issue.pull_request && (startsWith(github.event.comment.body, '/aprovar') || startsWith(github.event.comment.body, '/rejeitar')) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Tratar o comando (só o dono do repositório)
+        run: python -m studio.comando
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Gravar o estado
+        run: |
+          git config user.name "video-studio-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add state
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "estado: decisão de vídeo"
+          git pull --rebase --autostash
+          git push
